@@ -1,0 +1,15 @@
+name: Telegraf Lint & Validate
+
+on: [push, pull_request]
+
+jobs:
+  validate-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Docker to run Telegraf so we don't have to manually install it
+      - name: Telegraf Syntax Check
+        run: |
+          docker run --rm -v $(pwd)/telegraf.conf:/etc/telegraf/telegraf.conf:ro telegraf telegraf --test --config /etc/telegraf/telegraf.conf
